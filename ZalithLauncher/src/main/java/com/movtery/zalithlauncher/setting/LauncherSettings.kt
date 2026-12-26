@@ -18,7 +18,6 @@
 
 package com.movtery.zalithlauncher.setting
 
-import android.os.Build
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import com.materialkolor.PaletteStyle
@@ -32,12 +31,11 @@ import com.movtery.zalithlauncher.ui.theme.ColorThemeType
 object LauncherSettings : SettingsRegistry() {
     /**
      * 颜色主题色
-     * Android 12+ 默认动态主题色
+     * 默认使用 Urban Ash 黑银配色
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) ColorThemeType.DYNAMIC
-        else ColorThemeType.EMBERMIRE
+        ColorThemeType.URBAN_ASH
     )
 
     /**
@@ -52,8 +50,9 @@ object LauncherSettings : SettingsRegistry() {
 
     /**
      * 启动器UI深色主题
+     * 默认启用深色模式
      */
-    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.FollowSystem)
+    val launcherDarkMode = enumSetting("launcherDarkMode", DarkMode.Enable)
 
     /**
      * 启动器语言
