@@ -376,6 +376,29 @@ def tap_node(node, description: str) -> None:
     adb("shell", "input", "tap", str(x), str(y), timeout=30)
 
 
+def dismiss_system_dialog(nodes) -> bool:
+    """Dismiss an Android-owned dialog that covers the app (immersive prompt, background ANR...)."""
+    node_packages = {node["package"] for node in nodes if node.get("package")}
+    if node_packages != {"android"}:
+        return False
+    dialog_text = " ".join(norm(node["text"]) for node in nodes)
+    if "responding" in dialog_text:
+        if "lumaplay" in dialog_text:
+            fail(f"LumaPlay is not responding: {dialog_text.strip()}")
+        close = find_text(nodes, ["close app"])
+        if close:
+            tap_node(close, "system ANR dialog 'Close app' button")
+            time.sleep(1.5)
+            return True
+    for confirm_label in ("got it", "ok", "close", "wait"):
+        confirm = find_text(nodes, [confirm_label])
+        if confirm:
+            tap_node(confirm, f"system dialog '{confirm_label}' button")
+            time.sleep(1.5)
+            return True
+    return False
+
+
 # ---------------------------------------------------------------------------
 # App flow
 # ---------------------------------------------------------------------------
@@ -442,21 +465,11 @@ def walk_onboarding() -> None:
             log("visible UI: " + label_key)
             last_labels = label_key
 
-        # Android's own confirmation dialogs can cover the app (for example the
-        # "Viewing full screen ... Got it" immersive-mode prompt). uiautomator
-        # then only exposes the system window, so tap the confirm button.
-        node_packages = {node["package"] for node in nodes if node.get("package")}
-        if node_packages == {"android"}:
-            for confirm_label in ("got it", "ok", "close", "wait"):
-                confirm = find_text(nodes, [confirm_label])
-                if confirm:
-                    tap_node(confirm, f"system dialog '{confirm_label}' button")
-                    time.sleep(1.5)
-                    break
-            else:
-                confirm = None
-            if confirm:
-                continue
+        # Android's own dialogs can cover the app (for example the "Viewing full
+        # screen ... Got it" immersive-mode prompt or a background app's ANR
+        # dialog). uiautomator then only exposes the system window.
+        if dismiss_system_dialog(nodes):
+            continue
 
         # System permission dialog (normally pre-granted by `adb install -g`).
         allow = find_text(nodes, ["allow", "while using the app", "only this time"])
@@ -538,14 +551,27 @@ def verify_main_screen() -> None:
     time.sleep(8)
     if not app_pid():
         fail("LumaPlay process died while showing the main screen")
-    screenshot("03_main_screen.png")
-    nodes = dump_ui("03_main_ui")
-    if nodes:
-        labels = visible_labels(nodes)
-        save_text("03_main_labels.txt", "\n".join(labels))
-        log("main screen labels: " + " | ".join(labels[:30]))
-    else:
+
+    nodes = None
+    for _ in range(5):
+        dumped = dump_ui("03_main_ui")
+        if not dumped:
+            break
+        nodes, clean = dumped
+        if not dismiss_system_dialog(nodes):
+            break
+        time.sleep(2)
+    if not nodes:
         log("main screen UI hierarchy could not be dumped; screenshot saved instead")
+        screenshot("03_main_screen.png")
+        return
+    package_prefix = resumed_component().split("/")[0]
+    if not any(node["package"] == package_prefix for node in nodes):
+        log("main screen is still covered by a system window: " + " | ".join(visible_labels(nodes)[:10]))
+    screenshot("03_main_screen.png")
+    labels = visible_labels(nodes)
+    save_text("03_main_labels.txt", "\n".join(labels))
+    log("main screen labels: " + " | ".join(labels[:30]))
 
 
 def run_as_ls(*paths: str) -> str:
