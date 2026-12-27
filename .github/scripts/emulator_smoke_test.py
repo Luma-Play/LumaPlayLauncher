@@ -593,8 +593,8 @@ def walk_main_guide_and_capture_home() -> None:
         log(f"could not parse display size for guide walk: {size!r}")
         return
     width, height = int(match.group(1)), int(match.group(2))
-    # Bottom-left area of the content pane stays clear of the sidebar, the center cards and the guide callouts.
-    tap_x, tap_y = int(width * 0.28), int(height * 0.88)
+    # Horizontal center just below the quick tune panel stays clear of anchors, guide cards and the corner tip label.
+    tap_x, tap_y = width // 2, int(height * 0.82)
     for step in range(1, 7):
         nodes = dump_ui(f"04_guide_step_{step}")
         if not nodes or not guide_is_visible(nodes):
@@ -610,6 +610,26 @@ def walk_main_guide_and_capture_home() -> None:
         labels = visible_labels(nodes)
         save_text("05_home_labels.txt", "\n".join(labels))
         log("home labels: " + " | ".join(labels[:40]))
+    capture_accent_preview(nodes)
+
+
+def capture_accent_preview(nodes) -> None:
+    """Best effort: tap the Sky accent swatch and capture the re-themed home screen."""
+    swatch = find_text(nodes or [], ["Sky"])
+    if not swatch or not swatch.get("bounds"):
+        log("Sky accent swatch not found; skipping accent preview")
+        return
+    x1, y1, x2, y2 = swatch["bounds"]
+    x, y = (x1 + x2) // 2, (y1 + y2) // 2
+    log(f"tapping Sky accent swatch at ({x}, {y}) bounds={swatch['bounds']}")
+    adb("shell", "input", "tap", str(x), str(y), timeout=30)
+    time.sleep(2)
+    preview_nodes = dump_ui("06_accent_sky_ui")
+    screenshot("06_accent_sky_screen.png")
+    if preview_nodes:
+        labels = visible_labels(preview_nodes)
+        save_text("06_accent_sky_labels.txt", "\n".join(labels))
+        log("accent preview labels: " + " | ".join(labels[:30]))
 
 
 def run_as_ls(*paths: str) -> str:
