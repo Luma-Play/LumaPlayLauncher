@@ -1357,6 +1357,8 @@
     <!-- Storage prompt on Android 11 and newer before using an external game folder -->
     <string name="versions_manage_game_storage_permissions_sdk30">Want to use an external game path? Please enable the "Manage all files on device" permission for the launcher first, or it won\'t be able to access external game files!</string>
     <!-- Placeholder shown when no installed versions exist, e.g. in the launcher version selector and server card -->
+    <string name="terracotta">Multiplayer</string>
+    <string name="terracotta">Multiplayer</string>
     <string name="versions_manage_no_versions">No installed versions</string>
     <!-- Filter chip for vanilla versions in the version list -->
     <string name="versions_manage_category_vanilla">Vanilla</string>

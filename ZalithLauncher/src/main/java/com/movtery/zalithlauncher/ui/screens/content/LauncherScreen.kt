@@ -847,11 +847,12 @@ private fun QuickTunePanel(modifier: Modifier = Modifier) {
     var maxRam by remember(context) { mutableIntStateOf(512) }
     var fallbackRam by remember(context) { mutableIntStateOf(MIN_RAM_ALLOCATION) }
     LaunchedEffect(context) {
-        val (computedMax, computedFallback) = withContext(Dispatchers.IO) {
-            getMaxMemoryForSettings(context).coerceAtLeast(512) to findBestRAMAllocation(context)
+        withContext(Dispatchers.IO) {
+            val computedMax = getMaxMemoryForSettings(context).coerceAtLeast(512)
+            val computedFallback = findBestRAMAllocation(context)
+            maxRam = computedMax.coerceAtLeast(512)
+            fallbackRam = computedFallback.coerceAtLeast(MIN_RAM_ALLOCATION)
         }
-        maxRam = computedMax
-        fallbackRam = computedFallback
     }
     val savedRam = GameSettings.ramAllocation.state
     val actualRam = (savedRam ?: fallbackRam).coerceIn(MIN_RAM_ALLOCATION, maxRam)
