@@ -174,6 +174,7 @@ fun MainScreen(
             modifier = Modifier
                 .fillMaxSize()
         ) {
+            if (!inLauncherScreen) {
             TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -213,6 +214,7 @@ fun MainScreen(
                     changeTasksExpandedState()
                 },
             )
+            }
 
             Box(
                 modifier = Modifier
@@ -528,6 +530,7 @@ private fun NavigationUI(
             popTransitionSpec = rememberTransitionSpec(),
             entryProvider = entryProvider {
                 entry<NormalNavKey.LauncherMain> {
+                    val isTaskMenuExpanded = LauncherSettings.launcherTaskMenuExpanded.state
                     LauncherScreen(
                         backStackViewModel = screenBackStackModel,
                         navigateToVersions = navigateToVersions,
@@ -552,6 +555,31 @@ private fun NavigationUI(
                         },
                         startGuideOnce = { keys ->
                             eventViewModel.sendStartGuideOnce(keys)
+                        },
+                        toSettingsScreen = {
+                            screenBackStackModel.mainScreen.removeAndNavigateTo(
+                                removes = screenBackStackModel.clearBeforeNavKeys,
+                                screenKey = screenBackStackModel.settingsScreen
+                            )
+                        },
+                        toDownloadScreen = {
+                            screenBackStackModel.navigateToDownload()
+                        },
+                        toMultiplayerScreen = {
+                            screenBackStackModel.mainScreen.removeAndNavigateTo(
+                                removes = screenBackStackModel.clearBeforeNavKeys,
+                                screenKey = NormalNavKey.Multiplayer
+                            )
+                        },
+                        openFileManager = {
+                            eventViewModel.sendEvent(
+                                EventViewModel.Event.OpenFileManager(
+                                    rootPath = PathManager.DIR_FILES_EXTERNAL.absolutePath
+                                )
+                            )
+                        },
+                        onToggleTaskMenu = {
+                            LauncherSettings.launcherTaskMenuExpanded.save(!isTaskMenuExpanded)
                         }
                     )
                 }

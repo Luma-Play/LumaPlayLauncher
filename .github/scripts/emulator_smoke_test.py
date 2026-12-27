@@ -571,6 +571,47 @@ def verify_main_screen() -> None:
     log("main screen labels: " + " | ".join(labels[:30]))
 
 
+GUIDE_TIP_MARKERS = {
+    "tap any blank area to continue to the next step",
+    "tap any blank area to finish the guide",
+}
+
+
+def guide_is_visible(nodes) -> bool:
+    for node in nodes or []:
+        for value in (node["text"], node["desc"]):
+            if norm(value) in GUIDE_TIP_MARKERS:
+                return True
+    return False
+
+
+def walk_main_guide_and_capture_home() -> None:
+    """Best effort: advance through the main-screen guide, then capture the clean home layout."""
+    size = adb_out("shell", "wm", "size", timeout=20)
+    match = re.search(r"(\d+)x(\d+)", size)
+    if not match:
+        log(f"could not parse display size for guide walk: {size!r}")
+        return
+    width, height = int(match.group(1)), int(match.group(2))
+    # Bottom-left area of the content pane stays clear of the sidebar, the center cards and the guide callouts.
+    tap_x, tap_y = int(width * 0.28), int(height * 0.88)
+    for step in range(1, 7):
+        nodes = dump_ui(f"04_guide_step_{step}")
+        if not nodes or not guide_is_visible(nodes):
+            log(f"main-screen guide finished after {step - 1} blank taps")
+            break
+        log(f"advancing main-screen guide step {step} with a blank tap at ({tap_x}, {tap_y})")
+        adb("shell", "input", "tap", str(tap_x), str(tap_y), timeout=30)
+        time.sleep(2)
+    time.sleep(1.5)
+    nodes = dump_ui("05_home_ui")
+    screenshot("05_home_screen.png")
+    if nodes:
+        labels = visible_labels(nodes)
+        save_text("05_home_labels.txt", "\n".join(labels))
+        log("home labels: " + " | ".join(labels[:40]))
+
+
 def run_as_ls(*paths: str) -> str:
     chunks: list[str] = []
     for path in paths:
@@ -670,6 +711,7 @@ def main() -> int:
         launch_splash()
         walk_onboarding()
         verify_main_screen()
+        walk_main_guide_and_capture_home()
         finish_checks()
         log("SMOKE TEST PASSED")
         return 0

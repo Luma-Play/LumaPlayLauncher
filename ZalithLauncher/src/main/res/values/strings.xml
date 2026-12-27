@@ -3291,4 +3291,38 @@
     <string name="note_weaver_room_size">Room size</string>
     <!-- Parameter slider in the NoteWeaver reverb effect -->
     <string name="note_weaver_damping">Damping</string>
+    <!-- Accent color preset name for sky blue on the home quick tune panel -->
+    <string name="home_accent_sky">Sky</string>
+    <!-- Accent color preset name for violet on the home quick tune panel -->
+    <string name="home_accent_violet">Violet</string>
+    <!-- Accent color preset name for mint green on the home quick tune panel -->
+    <string name="home_accent_mint">Mint</string>
+    <!-- Accent color preset name for amber on the home quick tune panel -->
+    <string name="home_accent_amber">Amber</string>
+    <!-- Accent color preset name for rose on the home quick tune panel -->
+    <string name="home_accent_rose">Rose</string>
+    <!-- Status pill text on the home header when no account is selected -->
+    <string name="home_status_offline">Offline</string>
+    <!-- Content description for the selected Home item in the home sidebar -->
+    <string name="home_nav_home">Home</string>
+    <!-- Content description for the file manager icon in the home header -->
+    <string name="home_file_manager">File Manager</string>
+    <!-- Subtitle under the version card title when no game version is installed -->
+    <string name="home_version_empty_hint">Tap to install a version</string>
+    <!-- Subtitle under the version card title when the selected version has no summary -->
+    <string name="home_version_no_summary">No version info</string>
+    <!-- Text on the large accent launch button on the home screen -->
+    <string name="home_play">PLAY</string>
+    <!-- Short label for the RAM allocation slider on the home quick tune panel -->
+    <string name="home_ram_label">RAM</string>
+    <!-- RAM amount shown next to the home quick tune slider; %1$d is the value in MB -->
+    <string name="home_ram_value">%1$d MB</string>
+    <!-- Content description for the custom accent color swatch on the home quick tune panel -->
+    <string name="home_custom_color">Custom accent color</string>
+    <!-- Short label on the debug build badge at the bottom of the home screen -->
+    <string name="home_debug_badge">Debug build</string>
+    <!-- Title of the guide card introducing accent color and RAM controls on the home screen -->
+    <string name="guide_main_quick_tune_title">Make LumaPlay truly yours</string>
+    <!-- Body of the guide card explaining the accent color swatches and RAM slider on the home screen -->
+    <string name="guide_main_quick_tune_text">Tap a swatch to switch the accent color, or drag the RAM slider to set how much memory Minecraft can use for smoother gameplay.</string>
 </resources>

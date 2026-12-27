@@ -30,17 +30,15 @@ sealed interface GuideKeys : GuideKey {
 
     /** 主界面引导 */
     data object Main : Keys {
-        override val version = 1
+        override val version = 2
 
         sealed interface Step : GuideKey {
             /** 添加账号入口 */
             data object Account : Step
             /** 版本列表入口 */
             data object VersionList : Step
-            /** 可长按拖动换边的操作菜单卡片 */
-            data object CardDrag : Step
-            /** 卡片化自定义主界面引导 */
-            data object CardTip : Step
+            /** 主页快捷强调色与内存调节入口 */
+            data object QuickTune : Step
         }
     }
 

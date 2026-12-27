@@ -1460,4 +1460,21 @@
     <string name="fm_editor_non_printable">Ký tự ẩn</string>
     <string name="fm_nav_back">Quay lại</string>
     <string name="fm_nav_forward">Tiến lên</string>
+    <string name="home_accent_sky">Xanh da trời</string>
+    <string name="home_accent_violet">Tím</string>
+    <string name="home_accent_mint">Bạc hà</string>
+    <string name="home_accent_amber">Hổ phách</string>
+    <string name="home_accent_rose">Hồng</string>
+    <string name="home_status_offline">Ngoại tuyến</string>
+    <string name="home_nav_home">Trang chủ</string>
+    <string name="home_file_manager">Quản lý tệp</string>
+    <string name="home_version_empty_hint">Chạm để cài đặt phiên bản</string>
+    <string name="home_version_no_summary">Không có thông tin phiên bản</string>
+    <string name="home_play">CHƠI</string>
+    <string name="home_ram_label">RAM</string>
+    <string name="home_ram_value">%1$d MB</string>
+    <string name="home_custom_color">Màu nhấn tùy chỉnh</string>
+    <string name="home_debug_badge">Bản gỡ lỗi</string>
+    <string name="guide_main_quick_tune_title">Biến LumaPlay thành của riêng bạn</string>
+    <string name="guide_main_quick_tune_text">Chạm vào một ô màu để đổi màu nhấn, hoặc kéo thanh trượt RAM để chọn lượng bộ nhớ Minecraft được dùng, giúp game mượt hơn.</string>
 </resources>

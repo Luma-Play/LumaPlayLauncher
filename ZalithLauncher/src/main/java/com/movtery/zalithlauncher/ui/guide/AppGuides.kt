@@ -135,19 +135,10 @@ private fun rememberMainGuides() = rememberGuide(holeShape = MaterialTheme.shape
         },
         content = {}
     )
-    entry(GuideKeys.Main.Step.CardDrag) {
+    entry(GuideKeys.Main.Step.QuickTune) {
         GuideCard {
-            Text(stringResource(R.string.guide_main_card_drag_title))
-            Text(stringResource(R.string.guide_main_card_drag_text))
-        }
-    }
-    entry(GuideKeys.Main.Step.CardTip) {
-        GuideCard {
-            Text(stringResource(R.string.guide_main_card_tip_title))
-            Text(stringResource(
-                R.string.guide_main_card_tip_text,
-                stringResource(R.string.home_add_version_card)
-            ))
+            Text(stringResource(R.string.guide_main_quick_tune_title))
+            Text(stringResource(R.string.guide_main_quick_tune_text))
         }
     }
 }

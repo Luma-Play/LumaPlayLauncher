@@ -484,7 +484,7 @@ private fun CustomColorOperation(
 }
 
 @Composable
-private fun CustomThemeDialog(
+internal fun CustomThemeDialog(
     colorController: ColorPickerController,
     paletteStyle: PaletteStyle,
     onPaletteStyleChange: (PaletteStyle) -> Unit,
