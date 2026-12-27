@@ -83,6 +83,21 @@ jobs:
             exit 1
           fi
           printf 'Built APK: %s\n' "${apks[@]}"
+          AAPT2="$(find "$ANDROID_HOME/build-tools" -type f -name aapt2 | sort -V | tail -n 1)"
+          BADGING="$("$AAPT2" dump badging "${apks[0]}")"
+          echo "$BADGING" | grep -E "^(package:|sdkVersion:|targetSdkVersion:|application-label:|native-code:)" || true
+          grep -q "package: name='com.lumaplay.launcher'" <<<"$BADGING"
+          grep -q "application-label:'LumaPlay'" <<<"$BADGING"
+          case "$ARCH" in
+            arm64) EXPECTED_ABI="arm64-v8a" ;;
+            arm) EXPECTED_ABI="armeabi-v7a" ;;
+            x86) EXPECTED_ABI="x86" ;;
+            x86_64) EXPECTED_ABI="x86_64" ;;
+            *) EXPECTED_ABI="" ;;
+          esac
+          if [ -n "$EXPECTED_ABI" ]; then
+            grep -q "native-code: '$EXPECTED_ABI'" <<<"$BADGING"
+          fi
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v7
