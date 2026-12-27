@@ -554,11 +554,8 @@ def verify_main_screen() -> None:
 
     nodes = None
     for _ in range(5):
-        dumped = dump_ui("03_main_ui")
-        if not dumped:
-            break
-        nodes, clean = dumped
-        if not dismiss_system_dialog(nodes):
+        nodes = dump_ui("03_main_ui")
+        if not nodes or not dismiss_system_dialog(nodes):
             break
         time.sleep(2)
     if not nodes:
