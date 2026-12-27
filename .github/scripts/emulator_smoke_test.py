@@ -33,7 +33,7 @@ EXPECTED_LABEL = "LumaPlay"
 EXPECTED_RUNTIMES = ("Internal-8", "Internal-17", "Internal-21", "Internal-25")
 
 OUT_DIR = Path(os.environ.get("SMOKE_OUT_DIR", "emulator-smoke-output"))
-ONBOARD_TIMEOUT = int(os.environ.get("SMOKE_ONBOARD_TIMEOUT", "1200"))
+ONBOARD_TIMEOUT = int(os.environ.get("SMOKE_ONBOARD_TIMEOUT", "900"))
 COMP_RE = re.compile(r"([A-Za-z0-9_.]+)/([A-Za-z0-9_.$]+)")
 BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 
@@ -296,6 +296,7 @@ def parse_ui(xml_text: str):
                 "desc": attrs.get("content-desc", ""),
                 "cls": attrs.get("class", ""),
                 "resource_id": attrs.get("resource-id", ""),
+                "package": attrs.get("package", ""),
                 "bounds": bounds,
                 "clickable": attrs.get("clickable", "false") == "true",
                 "enabled": attrs.get("enabled", "true") != "false",
@@ -440,6 +441,22 @@ def walk_onboarding() -> None:
         if label_key != last_labels:
             log("visible UI: " + label_key)
             last_labels = label_key
+
+        # Android's own confirmation dialogs can cover the app (for example the
+        # "Viewing full screen ... Got it" immersive-mode prompt). uiautomator
+        # then only exposes the system window, so tap the confirm button.
+        node_packages = {node["package"] for node in nodes if node.get("package")}
+        if node_packages == {"android"}:
+            for confirm_label in ("got it", "ok", "close", "wait"):
+                confirm = find_text(nodes, [confirm_label])
+                if confirm:
+                    tap_node(confirm, f"system dialog '{confirm_label}' button")
+                    time.sleep(1.5)
+                    break
+            else:
+                confirm = None
+            if confirm:
+                continue
 
         # System permission dialog (normally pre-granted by `adb install -g`).
         allow = find_text(nodes, ["allow", "while using the app", "only this time"])
