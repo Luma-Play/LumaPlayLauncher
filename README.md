@@ -1,18 +1,24 @@
-# LumaPlay
+# 🌙 LumaPlay
 
-**LumaPlay** is a [Minecraft: Java Edition](https://www.minecraft.net/) launcher for Android.
+[![Debug CI](https://github.com/Luma-Play/LumaPlayLauncher/actions/workflows/push_ci.yml/badge.svg)](https://github.com/Luma-Play/LumaPlayLauncher/actions/workflows/push_ci.yml)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
+![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
+[![License: GPL-3.0](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
+
+🎮 **LumaPlay** is a [Minecraft: Java Edition](https://www.minecraft.net/) launcher for Android.
 
 > [!IMPORTANT]
 > This is an **unofficial modified version** of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), developed by MovTery and contributors. LumaPlay is not affiliated with or endorsed by the original project.
 > LumaPlay is also not a Mojang or Microsoft product.
 
-## Download
+## 📥 Download
 
 Open the [Actions](https://github.com/Luma-Play/LumaPlayLauncher/actions) tab, pick the latest successful **Debug CI** run, and download `LumaPlay-Debug-arm64` under **Artifacts**. This is a test build and may contain bugs.
 
 Requires Android 8.0 (API 26) or later.
 
-## Building
+## 🛠️ Building
 
 You need JDK 21, the Android SDK and NDK `25.2.9519653`.
 
@@ -22,12 +28,12 @@ cd LumaPlayLauncher
 ./gradlew ZalithLauncher:assembleDebug -Darch=arm64
 ```
 
-## Credits
+## 💖 Credits
 
 - [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), Copyright © 2025-2026 MovTery: the original source code of this project.
 - [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher): the game launch core.
 
-## License
+## 📜 License
 
 The source code is released under [GPL-3.0](LICENSE), with the original project's additional terms (under Section 7 of the GPLv3):
 
@@ -35,7 +41,7 @@ The source code is released under [GPL-3.0](LICENSE), with the original project'
 2. Copyright notices displayed by the program must not be removed.
 3. The original User Agreement and Privacy Policy are not covered by GPL-3.0. Modified versions must not bundle, copy or imitate them.
 
-## Open Source Libraries
+## 📚 Open Source Libraries
 
 | Library                               | Copyright                                                                                                     | License              | Official Link                                                                    |
 |---------------------------------------|---------------------------------------------------------------------------------------------------------------|----------------------|----------------------------------------------------------------------------------|
