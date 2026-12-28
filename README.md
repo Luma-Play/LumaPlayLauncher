@@ -15,9 +15,14 @@
 
 ## 📥 Download
 
-[**⬇️ Download the latest APK**](https://github.com/Luma-Play/LumaPlayLauncher/releases/latest) from the [Releases](https://github.com/Luma-Play/LumaPlayLauncher/releases) page. Release assets are arm64-v8a debug builds named `LumaPlay-Debug-<version>-arm64-v8a.apk`; this is a test build and may contain bugs.
+[**⬇️ Download the latest APK**](https://github.com/Luma-Play/LumaPlayLauncher/releases/latest) from the [Releases](https://github.com/Luma-Play/LumaPlayLauncher/releases) page.
 
-You can also grab the latest CI build (`LumaPlay-Debug-arm64`) from the [Actions](https://github.com/Luma-Play/LumaPlayLauncher/actions) tab under **Artifacts**.
+Pick the APK that matches your device architecture:
+
+- `LumaPlay-Debug-<version>-arm64-v8a.apk` — arm64-v8a phones and tablets
+- `LumaPlay-Debug-<version>-x86_64.apk` — x86_64 devices and emulators such as BlueStacks 64-bit
+
+These are debug test builds and may contain bugs. You can also download CI artifacts (`LumaPlay-Debug-arm64`, `LumaPlay-Debug-x86_64`) from the [Actions](https://github.com/Luma-Play/LumaPlayLauncher/actions) tab.
 
 Requires Android 8.0 (API 26) or later.
 
