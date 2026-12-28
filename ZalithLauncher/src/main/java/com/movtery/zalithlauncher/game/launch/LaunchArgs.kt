@@ -42,6 +42,7 @@ import com.movtery.zalithlauncher.game.versioninfo.models.GameManifest
 import com.movtery.zalithlauncher.path.LibPath
 import com.movtery.zalithlauncher.path.PathManager
 import com.movtery.zalithlauncher.ui.screens.content.elements.QuickPlay
+import com.movtery.zalithlauncher.utils.device.EmulatorCompat
 import com.movtery.zalithlauncher.utils.file.child
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.network.ServerAddress
@@ -260,6 +261,14 @@ class LaunchArgs(
             argsList.add("-XX:-UseBASE64Intrinsics")
         }
 
+        // 模拟器（如 BlueStacks）可能误报 AVX 支持，JVM 生成 VEX 指令执行时会触发 SIGILL
+        if (runtime.shouldDisableAVX()) {
+            val msg = "Untrusted x86_64 AVX capability detected, disabling AVX for the game JVM"
+            LoggerBridge.append(msg)
+            Logger.info(TAG, msg)
+            argsList.add("-XX:UseAVX=0")
+        }
+
         return argsList
     }
 
@@ -476,4 +485,16 @@ fun Runtime.shouldDisableBase64Intrinsics(): Boolean {
         27 -> versionString != null && versionString.isLowerTo("27.0.1.1")
         else -> false
     }
+}
+
+/**
+ * 判断是否为需要禁用 JVM AVX 指令的运行环境。
+ * 部分 x86_64 模拟器会在 CPUID 中错误暴露 AVX/AVX2，JVM 生成 VEX 指令执行时会触发 SIGILL。
+ */
+fun Runtime.shouldDisableAVX(
+    untrustedAvxEnvironment: Boolean = EmulatorCompat.hasUntrustedX86Avx
+): Boolean {
+    val arch = arch ?: return false
+    if (arch != "x86_64" && arch != "amd64") return false
+    return untrustedAvxEnvironment
 }

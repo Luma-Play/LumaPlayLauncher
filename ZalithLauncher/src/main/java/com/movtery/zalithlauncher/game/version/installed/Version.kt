@@ -39,6 +39,7 @@ import com.movtery.zalithlauncher.setting.RendererSettings
 import com.movtery.zalithlauncher.setting.unit.getOrMin
 import com.movtery.zalithlauncher.ui.screens.content.elements.QuickPlay
 import com.movtery.zalithlauncher.utils.GSON
+import com.movtery.zalithlauncher.utils.device.EmulatorCompat
 import com.movtery.zalithlauncher.utils.file.readText
 import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.utils.platform.getMaxMemoryForSettings
@@ -292,4 +293,17 @@ suspend fun Version.hasVulkanBackend(): Boolean {
             Logger.warning(TAG, "Unable to determine the data version of this client Jar, possibly due to an outdated version.", e)
         }.getOrDefault(false)
     }
+}
+
+/**
+ * 当前环境是否需要强制回退到 OpenGL 渲染后端。
+ * BlueStacks 的 Vulkan 驱动在渲染线程调用 vkSetDebugUtilsObjectNameEXT 时会崩溃，
+ * 带有 Vulkan 后端的游戏需要回退到 OpenGL；用户显式选择 OpenGL/Vulkan 时按原配置处理。
+ */
+suspend fun Version.shouldFallbackToOpenGL(): Boolean {
+    when (getGraphicsApi()) {
+        GraphicsApi.DEFAULT, GraphicsApi.DEFAULT_OPENGL -> Unit
+        else -> return false
+    }
+    return EmulatorCompat.isBlueStacks && hasVulkanBackend()
 }

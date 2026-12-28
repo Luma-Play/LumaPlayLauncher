@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import com.movtery.inputmap.keycodes.LwjglGlfwKeycode
+import com.movtery.zalithlauncher.bridge.LoggerBridge
 import com.movtery.zalithlauncher.bridge.ZLBridge
 import com.movtery.zalithlauncher.game.control.ControlManager
 import com.movtery.zalithlauncher.game.input.EfficientAndroidLWJGLKeycode
@@ -39,6 +40,7 @@ import com.movtery.zalithlauncher.game.launch.loadLanguage
 import com.movtery.zalithlauncher.game.sdl.SdlBridge
 import com.movtery.zalithlauncher.game.sdl.handleGamepadKeyEvent
 import com.movtery.zalithlauncher.game.version.installed.GraphicsApi
+import com.movtery.zalithlauncher.game.version.installed.shouldFallbackToOpenGL
 import com.movtery.zalithlauncher.game.version.installed.utils.isLowerVer
 import com.movtery.zalithlauncher.setting.ControlSettings
 import com.movtery.zalithlauncher.setting.GameUiSettings
@@ -49,6 +51,7 @@ import com.movtery.zalithlauncher.ui.control.input.TextInputMode
 import com.movtery.zalithlauncher.ui.screens.game.GameScreen
 import com.movtery.zalithlauncher.ui.screens.game.elements.LogState
 import com.movtery.zalithlauncher.ui.screens.game.elements.mutableStateOfLog
+import com.movtery.zalithlauncher.utils.logging.Logger
 import com.movtery.zalithlauncher.viewmodel.ErrorViewModel
 import com.movtery.zalithlauncher.viewmodel.EventViewModel
 import com.movtery.zalithlauncher.viewmodel.GamepadViewModel
@@ -57,6 +60,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.libsdl.app.SDLActivity
 import org.lwjgl.glfw.CallbackBridge
+
+private const val TAG = "GameHandler"
 
 class GameHandler(
     val activity: Activity,
@@ -96,6 +101,9 @@ class GameHandler(
 
         MCOptions.setup(activity, version)
 
+        val graphicsApi = version.getGraphicsApi()
+        val forceOpenGL = version.shouldFallbackToOpenGL()
+
         MCOptions.apply {
             set("fullscreen", "false")
             set("touchscreen", "false")
@@ -116,15 +124,21 @@ class GameHandler(
             set("overrideWidth", screenSize.width.toString())
             set("overrideHeight", screenSize.height.toString())
 
-            val graphicsApi = version.getGraphicsApi()
             val graphicsOption = "preferredGraphicsBackend"
-            when (graphicsApi) {
-                GraphicsApi.DEFAULT, GraphicsApi.DEFAULT_OPENGL -> {
-                    if (!containsKey(graphicsOption)) {
-                        set(graphicsOption, graphicsApi.option)
+            if (forceOpenGL) {
+                set(graphicsOption, GraphicsApi.OPENGL.option)
+                val msg = "BlueStacks compatibility: forcing OpenGL graphics backend"
+                LoggerBridge.appendInfo(msg)
+                Logger.info(TAG, msg)
+            } else {
+                when (graphicsApi) {
+                    GraphicsApi.DEFAULT, GraphicsApi.DEFAULT_OPENGL -> {
+                        if (!containsKey(graphicsOption)) {
+                            set(graphicsOption, graphicsApi.option)
+                        }
                     }
+                    else -> set(graphicsOption, graphicsApi.option)
                 }
-                else -> set(graphicsOption, graphicsApi.option)
             }
 
             loadLanguage(version.getVersionInfo()!!.minecraftVersion)
