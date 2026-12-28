@@ -1,6 +1,7 @@
 # 🌙 LumaPlay
 
 [![Debug CI](https://github.com/Luma-Play/LumaPlayLauncher/actions/workflows/push_ci.yml/badge.svg)](https://github.com/Luma-Play/LumaPlayLauncher/actions/workflows/push_ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Luma-Play/LumaPlayLauncher?label=release)](https://github.com/Luma-Play/LumaPlayLauncher/releases/latest)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack_Compose-4285F4?logo=jetpackcompose&logoColor=white)
@@ -14,7 +15,9 @@
 
 ## 📥 Download
 
-Open the [Actions](https://github.com/Luma-Play/LumaPlayLauncher/actions) tab, pick the latest successful **Debug CI** run, and download `LumaPlay-Debug-arm64` under **Artifacts**. This is a test build and may contain bugs.
+[**⬇️ Download the latest APK**](https://github.com/Luma-Play/LumaPlayLauncher/releases/latest) from the [Releases](https://github.com/Luma-Play/LumaPlayLauncher/releases) page. Release assets are arm64-v8a debug builds named `LumaPlay-Debug-<version>-arm64-v8a.apk`; this is a test build and may contain bugs.
+
+You can also grab the latest CI build (`LumaPlay-Debug-arm64`) from the [Actions](https://github.com/Luma-Play/LumaPlayLauncher/actions) tab under **Artifacts**.
 
 Requires Android 8.0 (API 26) or later.
 
